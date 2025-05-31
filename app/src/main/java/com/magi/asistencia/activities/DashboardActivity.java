@@ -113,7 +113,9 @@ public class DashboardActivity extends AppCompatActivity {
         // Card Otros
         MaterialCardView cardOtros = findViewById(R.id.cardOtros);
         cardOtros.setOnClickListener(v -> {
-            Toast.makeText(this, "Módulo Otros en desarrollo", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(this, MenuActivity.class);
+            intent.putExtras(getIntent().getExtras());  // ← copiamos DNI e IS_ADMIN juntos
+            startActivity(intent);
         });
     }
 
