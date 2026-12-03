@@ -1,28 +1,46 @@
+# Todo lo que cambia entre entornos entra por variables. Aquí no van secretos.
 spring:
+  application:
+    name: magi
   datasource:
-    url: jdbc:postgresql://159.69.215.108:5432/magiDB
-    username: magiuser
-    password: ${MAGI_DB_PASSWORD}
-    driver-class-name: org.postgresql.Driver
+    url: ${MAGI_DB_URL:jdbc:postgresql://localhost:5432/magiDB}
+    username: ${MAGI_DB_USER:magiuser}
+    password: ${MAGI_DB_PASSWORD:}
+  flyway:
+    # La base de producción ya existía antes de Flyway: se da por hecha la V1 y se aplica desde la V2.
+    baseline-on-migrate: true
+    baseline-version: 1
+  mvc.format.date: iso
   jackson:
     time-zone: Europe/Madrid
+    default-property-inclusion: non_null
 
-  jpa:
-    hibernate:
-      ddl-auto: update            
-    show-sql: true                
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.PostgreSQLDialect
-        format_sql: true          
-        default_schema: public
+server:
+  port: ${MAGI_PORT:8080}
+  # Detrás de nginx: la IP real del cliente llega en X-Forwarded-For.
+  forward-headers-strategy: native
 
-logging:
-  level:
-    org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping: DEBUG
+management:
+  endpoints.web.exposure.include: health
 
 magi:
-  centre-id: 366781135       
+  jwt:
+    # Mínimo 32 caracteres. Vacío: se genera uno al arrancar y las sesiones caducan con cada reinicio.
+    secreto: ${MAGI_JWT_SECRET:}
+    duracion: 12h
+  cookie-segura: ${MAGI_COOKIE_SECURE:true}
+  # Solo se aplica si el usuario admin sigue con una contraseña que estuvo publicada.
+  admin-password: ${MAGI_ADMIN_PASSWORD:}
   ausencias:
-    gracia-min: 5
-    plantilla: PL1     
+    # Crea sola la ausencia de quien no ha fichado cuando empieza su clase.
+    automaticas: ${MAGI_AUSENCIAS_AUTO:false}
+    gracia: 5m
+  demo: ${MAGI_DEMO:false}
+
+---
+spring:
+  config.activate.on-profile: dev
+  flyway.locations: classpath:db/migration,classpath:db/demo
+magi:
+  cookie-segura: false
+  demo: true
