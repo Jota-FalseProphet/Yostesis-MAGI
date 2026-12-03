@@ -1,0 +1,21 @@
+# Red del anfitrión: PostgreSQL vive en el servidor y solo escucha en 127.0.0.1.
+services:
+  api:
+    build: backend
+    restart: unless-stopped
+    network_mode: host
+    env_file: .env
+    environment:
+      SERVER_ADDRESS: 127.0.0.1
+    healthcheck:
+      test: curl -fs http://127.0.0.1:8080/actuator/health
+      interval: 10s
+      start_period: 40s
+
+  web:
+    build: web
+    restart: unless-stopped
+    network_mode: host
+    depends_on:
+      api:
+        condition: service_healthy
