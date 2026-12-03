@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/montserrat';
+
+@theme inline {
+  --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-tinta: var(--tinta);
+  --color-suave: var(--suave);
+  --color-linea: var(--linea);
+  --color-campo: var(--campo);
+  --color-magi: #ffc913;
+  --color-sobremagi: #1f1e1b;
+  --color-cubierta: var(--cubierta);
+  --color-perdida: var(--perdida);
+}
+
+:root {
+  color-scheme: light dark;
+  --fondo: light-dark(#f3f1ea, #151412);
+  --tinta: light-dark(#1f1e1b, #f4f2ec);
+  --suave: light-dark(#66625a, #a8a498);
+  --linea: light-dark(rgb(31 30 27 / 0.1), rgb(255 255 255 / 0.11));
+  --tarjeta: light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.06));
+  --borde: light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.1));
+  --flotante: light-dark(#fffefb, #24221e);
+  --campo: light-dark(#ffffff, rgb(255 255 255 / 0.07));
+  --trazo: light-dark(#535353, #d8d4c8);
+  --cubierta: light-dark(#2a7353, #74c9a0);
+  --perdida: light-dark(#ae3f2b, #f1937f);
+}
+
+html { overflow-y: scroll; }
+
+body {
+  min-height: 100dvh;
+  color: var(--tinta);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(55rem 38rem at 95% -8%, light-dark(#ffe9a3, #3b3010) 0%, transparent 70%),
+    radial-gradient(50rem 36rem at -8% 108%, light-dark(#d9e3ea, #18222a) 0%, transparent 70%),
+    var(--fondo);
+  background-attachment: fixed;
+}
+
+button, select, summary { cursor: pointer; }
+:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--color-magi); outline-offset: 2px; }
+
+/* El cristal de islero: relleno translúcido, borde claro y una sombra que apenas se nota. */
+@utility cristal {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  box-shadow: 0 4px 24px rgb(0 0 0 / 0.05);
+}
+
+/* Lo que flota sobre contenido va casi opaco, para que no se lea lo de debajo. */
+@utility flotante {
+  background: var(--flotante);
+  border: 1px solid var(--borde);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.16);
+}
+
+dialog::backdrop { background: rgb(20 18 14 / 0.45); }
+
+.parpado, .iris { transition: d 0.7s cubic-bezier(0.3, 0, 0.1, 1), opacity 0.5s, stroke-dasharray 0.9s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
