@@ -1,0 +1,4 @@
+<!-- Arranque en oscuro: los trazos grises del icono no se verían, así que sale el logo claro. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/logo"
+    android:insetLeft="31%" android:insetTop="22.7%" android:insetRight="31%" android:insetBottom="22.7%" />

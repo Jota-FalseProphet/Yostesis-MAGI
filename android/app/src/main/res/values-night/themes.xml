@@ -1,4 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Base.Theme.MAGI" parent="Theme.Material3.DayNight.NoActionBar">
+    <color name="fondo">#151412</color>
+    <style name="Theme.Magi" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/fondo</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/arranque</item>
     </style>
 </resources>
