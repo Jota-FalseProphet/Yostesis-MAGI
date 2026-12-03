@@ -1,15 +1,30 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+# Compilados
+target/
+build/
+dist/
+node_modules/
+*.apk
+*.aab
+*.jar
+!**/wrapper/*.jar
+
+# Secretos y datos: nunca al repositorio
+.env
+*.jks
+*.keystore
+keystore.properties
+*.pem
+*.sql.gz
+*.dump
+
+# Herramientas
+.claude/
+.idea/
+.vscode/
+.gradle/
+.kotlin/
 local.properties
+*.iml
+*.log
+.DS_Store
+desktop.ini
